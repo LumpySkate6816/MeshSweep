@@ -1,3 +1,126 @@
 <resources>
     <string name="app_name">MeshSweep</string>
+    <string name="scan_history_reports">History &amp; Reports</string>
+    <string name="offline_oui_lookup">Offline OUI Lookup</string>
+    <string name="customize_style_and_language">Customize Style &amp; Language</string>
+
+    <!-- Network Summary -->
+    <string name="no_active_wifi">No active Wi-Fi connection</string>
+    <string name="matched_access_point">Matched Access Point</string>
+    <string name="matched_ap_redacted">Matched Access Point · BSSID Redacted</string>
+    <string name="bssid_redacted">BSSID Redacted</string>
+    <string name="no_ap_matched">No AP matched</string>
+    <string name="run_scan_to_match">Run scan to match</string>
+    <string name="scanning_ellipsis">Scanning...</string>
+    <string name="unavailable">Unavailable</string>
+    <string name="default_gateway_admin">Default Gateway · Admin Page</string>
+    <string name="tap_to_open_admin">Tap to open admin page in browser</string>
+    <string name="vendor_tap_to_open_admin">%1$s · Tap to open admin page</string>
+    <string name="perm_location_nearby_needed">Location &amp; Nearby Wi-Fi permissions are needed so Android exposes your BSSID.</string>
+    <string name="location_services_off">System Location Services are off, so Android returns 02:00:00:00:00:00.</string>
+    <string name="bssid_redacted_by_os">BSSID is currently redacted by Android OS.</string>
+    <string name="grant_permissions">Grant Permissions</string>
+    <string name="enable_location">Enable Location</string>
+    <string name="connected_bssid">Connected BSSID</string>
+    <string name="device_ip">Device IP</string>
+    <string name="subnet_mask">Subnet Mask</string>
+
+    <!-- Scan Control -->
+    <string name="stop_scan">Stop Scan</string>
+    <string name="scan_subnet">Scan Subnet</string>
+    <string name="rescan_subnet">Rescan Subnet</string>
+    <string name="ready_to_scan">Ready to scan</string>
+    <string name="scanning_prefix">Scanning /%1$d...</string>
+    <string name="probing_hosts">Probing hosts (%1$d / %2$d)</string>
+    <string name="scan_complete_online">Scan complete · %1$d online</string>
+    <string name="scan_stopped">Scan stopped</string>
+    <string name="scan_error">Scan error: %1$s</string>
+    <string name="concurrency">Concurrency: %1$d</string>
+
+    <!-- Filters & Search -->
+    <string name="filter_all">All (%1$d)</string>
+    <string name="filter_ap_gateway">AP &amp; Gateway</string>
+    <string name="filter_open_ports">Open Ports</string>
+    <string name="search_placeholder">Search IP, host, MAC, vendor</string>
+    <string name="clear_search">Clear search</string>
+
+    <!-- Empty States -->
+    <string name="empty_no_wifi">Connect to a Wi-Fi network to begin scanning.</string>
+    <string name="empty_listening">Listening for responding hosts...</string>
+    <string name="empty_initial">Tap Scan Subnet to discover devices and pinpoint your Access Point.</string>
+    <string name="empty_no_match">No hosts match the active filter.</string>
+    <string name="show_all_devices">Show All Devices</string>
+
+    <!-- Host Card -->
+    <string name="inspect_host">Inspect host</string>
+    <string name="gateway_label">Gateway</string>
+
+    <!-- OUI Sheet -->
+    <string name="oui_search_placeholder">Prefix or vendor (e.g. 74:83:C2, Ubiquiti)</string>
+
+    <!-- Theme & Language Settings -->
+    <string name="appearance">Appearance</string>
+    <string name="light">Light</string>
+    <string name="dark">Dark</string>
+    <string name="language">Language</string>
+    <string name="system_default">System Default</string>
+    <string name="lang_hungarian">Magyar (Hungarian)</string>
+    <string name="lang_english">English</string>
+    <string name="lang_german">Deutsch (German)</string>
+    <string name="lang_spanish">Español (Spanish)</string>
+    <string name="lang_french">Français (French)</string>
+    <string name="accent_presets">Accent Presets</string>
+    <string name="custom_rgb_accent">Custom RGB Accent</string>
+    <string name="active">Active</string>
+    <string name="hex">Hex</string>
+    <string name="list_density">List Density</string>
+    <string name="density_comfortable">Comfortable</string>
+    <string name="density_compact">Compact</string>
+    <string name="accent_teal">Slate Teal</string>
+    <string name="accent_indigo">Cobalt Indigo</string>
+    <string name="accent_emerald">Pine Emerald</string>
+    <string name="accent_amber">Copper Amber</string>
+    <string name="accent_custom">Custom RGB</string>
+
+    <!-- History Sheet -->
+    <string name="history_and_reports">History &amp; Reports</string>
+    <string name="clear">Clear</string>
+    <string name="share_csv">Share CSV</string>
+    <string name="share_json">Share JSON</string>
+    <string name="no_history_yet">No saved snapshots yet. Complete a scan to track joined/departed devices and BSSID changes.</string>
+    <string name="delete_snapshot">Delete snapshot</string>
+
+    <!-- Detail Sheet -->
+    <string name="default_gateway_subtitle">Default Gateway</string>
+    <string name="copied_toast">%1$s copied</string>
+    <string name="open_admin_web_ui">Open Admin Web UI</string>
+    <string name="open_ports_count">Open Ports (%1$d)</string>
+    <string name="no_responding_ports">No responding ports found on this host.</string>
+    <string name="bssid_comparison">BSSID Comparison</string>
+    <string name="connected_bssid_fmt">Connected BSSID: %1$s</string>
+    <string name="http_ssdp_banner">HTTP / SSDP banner: %1$s</string>
+    <string name="category">Category</string>
+    <string name="ip_address">IP Address</string>
+    <string name="mac_address">MAC Address</string>
+    <string name="mac_source">MAC Source</string>
+    <string name="response_time">Response Time</string>
+
+    <!-- Categories -->
+    <string name="cat_router_ap">Router / AP</string>
+    <string name="cat_gateway">Gateway</string>
+    <string name="cat_web_server">Web Server</string>
+    <string name="cat_server_nas">Server / NAS</string>
+    <string name="cat_pc_workstation">PC / Workstation</string>
+    <string name="cat_phone_tablet">Phone / Tablet</string>
+    <string name="cat_camera_media">Camera / Media</string>
+    <string name="cat_printer">Printer</string>
+    <string name="cat_iot_smart">IoT / Smart</string>
+    <string name="cat_self">This Device</string>
+    <string name="cat_unknown">Unknown</string>
+
+    <!-- Dialogs -->
+    <string name="large_subnet_title">Large subnet (/%1$d)</string>
+    <string name="large_subnet_text">This range covers %1$d usable IP addresses. Sweeping the full CIDR can take longer and use more battery.</string>
+    <string name="scan_full_prefix">Scan Full /%1$d</string>
+    <string name="scan_local_24">Scan Local /24</string>
 </resources>

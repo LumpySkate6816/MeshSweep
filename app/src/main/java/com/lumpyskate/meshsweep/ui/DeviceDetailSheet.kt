@@ -38,7 +38,9 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.lumpyskate.meshsweep.data.BssidMatchKind
+import com.lumpyskate.meshsweep.data.DeviceCategory
 import com.lumpyskate.meshsweep.data.DiscoveredHost
+import com.lumpyskate.meshsweep.data.LocalAppStrings
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -50,12 +52,13 @@ fun DeviceDetailSheet(
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
+    val s = LocalAppStrings.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     fun copyText(label: String, value: String) {
         val clipboard = context.getSystemService(ClipboardManager::class.java)
         clipboard?.setPrimaryClip(ClipData.newPlainText(label, value))
-        Toast.makeText(context, "$label copied", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, String.format(s.copiedSuffix, label), Toast.LENGTH_SHORT).show()
     }
 
     val hasWebPort = host.openPorts.any { it.port == 80 || it.port == 443 || it.port == 8080 || it.port == 8443 }
@@ -67,6 +70,8 @@ fun DeviceDetailSheet(
         else -> ""
     }
     val adminUrl = "$adminScheme://${host.ip}$adminPort"
+    val categoryDisplay = s.categoryName(host.category)
+    val matchDisplay = s.matchName(host.match.kind)
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -82,13 +87,14 @@ fun DeviceDetailSheet(
         ) {
             Text(
                 text = buildString {
-                    append(host.category.label)
-                    if (host.isGateway && host.category.label != "Gateway") {
-                        append(" · Default Gateway")
+                    append(categoryDisplay)
+                    if (host.isGateway && host.category != DeviceCategory.GATEWAY) {
+                        append(" · ")
+                        append(s.defaultGatewayBadge)
                     }
                     if (host.match.kind != BssidMatchKind.NONE) {
                         append(" · ")
-                        append(host.match.label)
+                        append(matchDisplay)
                     }
                 },
                 style = MaterialTheme.typography.labelMedium,
@@ -103,7 +109,7 @@ fun DeviceDetailSheet(
                 )
             )
             Text(
-                text = "${host.hostname} · ${host.vendor}",
+                text = "${host.hostname} · ${s.formatVendor(host.vendor)}",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -113,28 +119,33 @@ fun DeviceDetailSheet(
             Spacer(Modifier.height(12.dp))
 
             DetailCopyRow(
-                label = "Category",
-                value = host.category.label,
+                label = s.categoryLabel,
+                value = categoryDisplay,
+                copyCd = s.cdCopy,
                 onCopy = null
             )
             DetailCopyRow(
-                label = "IP Address",
+                label = s.ipAddressLabel,
                 value = host.ip,
+                copyCd = s.cdCopy,
                 onCopy = { copyText("IP", host.ip) }
             )
             DetailCopyRow(
-                label = "MAC Address",
-                value = host.mac ?: "Unavailable",
+                label = s.macAddressLabel,
+                value = host.mac ?: s.unavailable,
+                copyCd = s.cdCopy,
                 onCopy = host.mac?.let { mac -> { copyText("MAC", mac) } }
             )
             DetailCopyRow(
-                label = "MAC Source",
-                value = host.macSource.name.lowercase().replace("_", " "),
+                label = s.macSourceLabel,
+                value = s.macSourceName(host.macSource),
+                copyCd = s.cdCopy,
                 onCopy = null
             )
             DetailCopyRow(
-                label = "Response Time",
+                label = s.responseTimeLabel,
                 value = "${host.latencyMs} ms",
+                copyCd = s.cdCopy,
                 onCopy = null
             )
 
@@ -143,26 +154,26 @@ fun DeviceDetailSheet(
             Spacer(Modifier.height(12.dp))
 
             Text(
-                text = "BSSID Comparison",
+                text = s.bssidComparison,
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                text = "${host.match.label} — ${host.match.explanation}",
+                text = "$matchDisplay — ${s.matchExplanation(host.match)}",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                text = "Connected BSSID: $connectedBssid",
+                text = "${s.connectedBssid}: $connectedBssid",
                 style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             if (!host.httpBanner.isNullOrBlank()) {
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    text = "HTTP / SSDP banner: ${host.httpBanner}",
+                    text = String.format(s.httpBannerPrefix, host.httpBanner),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -178,7 +189,7 @@ fun DeviceDetailSheet(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Open Ports (${host.openPorts.size})",
+                    text = String.format(s.openPortsCount, host.openPorts.size),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -199,14 +210,14 @@ fun DeviceDetailSheet(
                         )
                     }
                     Spacer(Modifier.size(6.dp))
-                    Text(if (isExtendedScanning) "Scanning..." else "Scan Extended")
+                    Text(if (isExtendedScanning) s.scanningButton else s.scanExtended)
                 }
             }
 
             Spacer(Modifier.height(8.dp))
             if (host.openPorts.isEmpty()) {
                 Text(
-                    text = "No responding ports found on this host.",
+                    text = s.noOpenPorts,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -242,7 +253,7 @@ fun DeviceDetailSheet(
                         runCatching {
                             context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(adminUrl)))
                         }.onFailure {
-                            Toast.makeText(context, "Could not open $adminUrl", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, String.format(s.couldNotOpenUrl, adminUrl), Toast.LENGTH_SHORT).show()
                         }
                     }
                 ) {
@@ -252,7 +263,7 @@ fun DeviceDetailSheet(
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(Modifier.size(8.dp))
-                    Text("Open Admin Web UI")
+                    Text(s.openAdminWebUi)
                 }
             }
         }
@@ -263,6 +274,7 @@ fun DeviceDetailSheet(
 private fun DetailCopyRow(
     label: String,
     value: String,
+    copyCd: String,
     onCopy: (() -> Unit)?
 ) {
     Row(
@@ -289,7 +301,7 @@ private fun DetailCopyRow(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.ContentCopy,
-                        contentDescription = "Copy $label",
+                        contentDescription = String.format(copyCd, label),
                         modifier = Modifier.size(16.dp)
                     )
                 }

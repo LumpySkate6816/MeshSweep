@@ -21,7 +21,8 @@ data class ThemeSettings(
     val customR: Int = 22,
     val customG: Int = 163,
     val customB: Int = 175,
-    val density: DensityMode = DensityMode.COMFORTABLE
+    val density: DensityMode = DensityMode.COMFORTABLE,
+    val language: AppLanguage = AppLanguage.SYSTEM
 ) {
     fun customHex(): String = String.format("#%02X%02X%02X", customR.coerceIn(0, 255), customG.coerceIn(0, 255), customB.coerceIn(0, 255))
 }
@@ -33,13 +34,15 @@ class ThemePrefs(context: Context) {
         val default = ThemeSettings()
         val accentId = prefs.getString("accent", default.accent.id)
         val densityId = prefs.getString("density", default.density.id)
+        val languageCode = prefs.getString("language", default.language.code)
         return ThemeSettings(
             darkTheme = prefs.getBoolean("darkTheme", default.darkTheme),
             accent = AccentPreset.entries.firstOrNull { it.id == accentId } ?: default.accent,
             customR = prefs.getInt("customR", default.customR).coerceIn(0, 255),
             customG = prefs.getInt("customG", default.customG).coerceIn(0, 255),
             customB = prefs.getInt("customB", default.customB).coerceIn(0, 255),
-            density = DensityMode.entries.firstOrNull { it.id == densityId } ?: default.density
+            density = DensityMode.entries.firstOrNull { it.id == densityId } ?: default.density,
+            language = AppLanguage.entries.firstOrNull { it.code == languageCode } ?: default.language
         )
     }
 
@@ -51,6 +54,7 @@ class ThemePrefs(context: Context) {
             .putInt("customG", settings.customG.coerceIn(0, 255))
             .putInt("customB", settings.customB.coerceIn(0, 255))
             .putString("density", settings.density.id)
+            .putString("language", settings.language.code)
             .apply()
     }
 }

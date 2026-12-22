@@ -17,6 +17,8 @@ import kotlinx.coroutines.launch
 
 enum class HostFilter { ALL, AP_GATEWAY, OPEN_PORTS }
 
+enum class ScanStatus { READY, SCANNING, PROBING, COMPLETE, STOPPED, ERROR }
+
 data class ScannerUiState(
     val wifi: WifiContext? = null,
     val permissionsGranted: Boolean = false,
@@ -32,6 +34,10 @@ data class ScannerUiState(
     val concurrency: Int = 32,
     val largeSubnetPrompt: Boolean = false,
     val hasScannedOnce: Boolean = false,
+    val status: ScanStatus = ScanStatus.READY,
+    val statusArg1: Int = 0,
+    val statusArg2: Int = 0,
+    val statusError: String? = null,
     val statusText: String = "Ready to scan"
 ) {
     val selectedHost: DiscoveredHost?
@@ -128,6 +134,10 @@ class ScannerViewModel : ViewModel() {
                 totalCount = total,
                 hosts = emptyList(),
                 selectedHostIp = null,
+                status = ScanStatus.SCANNING,
+                statusArg1 = activePrefix,
+                statusArg2 = 0,
+                statusError = null,
                 statusText = "Scanning /$activePrefix..."
             )
         }
@@ -149,6 +159,9 @@ class ScannerViewModel : ViewModel() {
                             scannedCount = done,
                             totalCount = max,
                             hosts = nextHosts,
+                            status = ScanStatus.PROBING,
+                            statusArg1 = done,
+                            statusArg2 = max,
                             statusText = "Probing hosts ($done / $max)"
                         )
                     }
@@ -158,18 +171,28 @@ class ScannerViewModel : ViewModel() {
                         isScanning = false,
                         hosts = results,
                         scannedCount = total,
+                        status = ScanStatus.COMPLETE,
+                        statusArg1 = results.size,
+                        statusArg2 = total,
                         statusText = "Scan complete · ${results.size} online"
                     )
                 }
             } catch (_: CancellationException) {
                 _uiState.update {
-                    it.copy(isScanning = false, statusText = "Scan stopped")
+                    it.copy(
+                        isScanning = false,
+                        status = ScanStatus.STOPPED,
+                        statusText = "Scan stopped"
+                    )
                 }
             } catch (e: Exception) {
+                val msg = e.localizedMessage ?: "unknown"
                 _uiState.update {
                     it.copy(
                         isScanning = false,
-                        statusText = "Scan error: ${e.localizedMessage ?: "unknown"}"
+                        status = ScanStatus.ERROR,
+                        statusError = msg,
+                        statusText = "Scan error: $msg"
                     )
                 }
             }

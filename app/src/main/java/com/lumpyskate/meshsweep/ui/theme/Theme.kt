@@ -11,7 +11,10 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
 import com.lumpyskate.meshsweep.data.AccentPreset
+import com.lumpyskate.meshsweep.data.LocalAppStrings
 import com.lumpyskate.meshsweep.data.ThemeSettings
+import com.lumpyskate.meshsweep.data.resolveLanguage
+import com.lumpyskate.meshsweep.data.stringsFor
 
 val LocalHostRowVerticalPadding = compositionLocalOf { 14.dp }
 
@@ -79,8 +82,10 @@ fun MeshSweepTheme(
         )
     }
 
+    val resolvedLanguage = resolveLanguage(settings.language)
     CompositionLocalProvider(
-        LocalHostRowVerticalPadding provides settings.density.rowPaddingDp.dp
+        LocalHostRowVerticalPadding provides settings.density.rowPaddingDp.dp,
+        LocalAppStrings provides stringsFor(resolvedLanguage)
     ) {
         MaterialTheme(
             colorScheme = colorScheme,
