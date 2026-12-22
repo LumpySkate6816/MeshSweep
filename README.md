@@ -2,7 +2,7 @@
 
 A fast, offline-first **subnet & Access Point BSSID scanner** for Android built with pure Kotlin, Jetpack Compose, Material 3, and standard Java/Android networking APIs — zero proprietary dependencies, zero analytics, and zero cloud calls.
 
-> **Current Version:** `v1.0.0`
+> **Current Version:** `v1.1.0`
 > **Package:** `com.lumpyskate.meshsweep`
 
 ---
